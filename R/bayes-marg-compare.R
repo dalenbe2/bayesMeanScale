@@ -73,17 +73,15 @@ bayesMargCompareF.bayesmeanscale_marg <- function(x, ci=.95, hdi_interval=TRUE, 
         
         names(tempTable) <- c(centrality, 'lower', 'upper')
         
-        margEffect       <- data.frame('marg_effect' = paste0(comboTemp1$marg_effect1, " (", comboTemp1$comparison1, ")"))
-        
-        comboTemp1New    <- comboTemp1[, !(colnames(comboTemp1) %in% c('comparison1', 'marg_effect1', 'count1', 'outcome1')), drop=F]
-        comboTemp2New    <- comboTemp2[, !(colnames(comboTemp2) %in% c('comparison2', 'marg_effect2', 'count2', 'outcome2')), drop=F]
+        comboTemp1New    <- comboTemp1[, !(colnames(comboTemp1) %in% c('count1', 'outcome1')), drop=F]
+        comboTemp2New    <- comboTemp2[, !(colnames(comboTemp2) %in% c('count2', 'outcome2')), drop=F]
 
         drawDistribution <- rbind(drawDistribution, drawDiffs)
         
         drawDiffTable    <- cbind(comboTemp1New, comboTemp2New) %>%
           {if('count1' %in% names(comboTemp1)) cbind(., count=comboTemp1$count1) else .} %>%
           {if('outcome1' %in% names(comboTemp1)) cbind(., outcome=comboTemp1$outcome1) else .} %>%
-          cbind(., margEffect, tempTable)
+          cbind(., tempTable)
         
         drawDiffTableBig <- rbind(drawDiffTableBig, drawDiffTable)
         
